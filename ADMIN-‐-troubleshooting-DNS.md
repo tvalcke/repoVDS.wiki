@@ -33,5 +33,10 @@ J'ai changé le listen-on 127.0.0.1 en any, avec cette modification ça fonction
 
 # Situation 3
 ## identification du problème
+La commande ping www.google.com fonctionne mais pas ping www.woodytoys.lab, le message d'erreur est - Service not known.
+![Aa_150749](https://github.com/user-attachments/assets/e82c89d2-bcf3-420f-88b7-c9c3e728901a)
+![Ab8_150901](https://github.com/user-attachments/assets/75babbbc-e80f-4f44-86cd-4c59a7594345)
+
 ## Collecte des symptômes
 ## description du problème
+## Proposition de solution
