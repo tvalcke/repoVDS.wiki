@@ -20,8 +20,15 @@ A nouveau, j'essaye de ping google.com depuis le client et cette fois ci cela fo
 ## Collecte des symptômes
 En ouvrant wireshark, je constate que le résolveur répond au SOA mais n'établit pas de connection avec lui
 Lorsque je fais un dig pour obtenir le serveur de www.woodytoys.lab, le nom de domaine n'est pas trouvé. Par contre, un dig pour le serveur SOA retourne un résultat.
+![20241128_145233](https://github.com/user-attachments/assets/6c71d00a-3aa1-4bbe-b9d2-3519a76a3eca)
+
 ## description du problème
 Le SOA n'a pas été correctement configuré, ce qui fait qu'il écoute sur une adresse incorrecte.
+![20241128_145935](https://github.com/user-attachments/assets/fab00398-7528-4979-b2dd-b252e01f5e39)
+
+## Proposition de solution
+J'ai changé le listen-on 127.0.0.1 en any, avec cette modification ça fonctionne
+![20241128_150200](https://github.com/user-attachments/assets/8b343d7c-d9d7-47aa-8be0-dfe1cbdfb582)
 
 
 # Situation 3
