@@ -1,4 +1,4 @@
-#!
+#! Mon ordi étant mort au meilleur moment, je n'ai plus les screenshots, j'ai donc rapidement refais le troubleshooting sur un ordi de l'échec et fait des photos avec mon téléphone. Malheureusement il manque quelques photos par manque de temps mais le principal y est.
 
 # Situation 1
 ## identification du problème
