@@ -38,5 +38,22 @@ La commande ping www.google.com fonctionne mais pas ping www.woodytoys.lab, le m
 ![Ab8_150901](https://github.com/user-attachments/assets/75babbbc-e80f-4f44-86cd-4c59a7594345)
 
 ## Collecte des symptômes
+Wireshark ne communique pas avec le SOA
+![Ad41128_151126](https://github.com/user-attachments/assets/b60fbdc8-16e2-42e3-baa6-c140915813e9)
+
+Le nom du domaine n'est pas trouvé lors de l'exécution d'un dig sur le résolvez mais sur le SOA le dig ne fait pas d'erreur
+![Ac8_151006](https://github.com/user-attachments/assets/4fbfde64-c47f-45b9-a9ea-43b09b35d2fe)
+
 ## description du problème
+Le résolver ne transfert pas au SOA les requêtes.
+![Ae41128_151243](https://github.com/user-attachments/assets/649927d9-a1ed-426d-829a-30fdb374a1cf)
+
 ## Proposition de solution
+Il faut ajouter la zone woodytoys.lab dans le fichier 
+
+![Af0241128_151919](https://github.com/user-attachments/assets/fc72d809-9fb4-4734-bc62-51cb7223b896)
+
+grâce à ça, le ping fonctionne 
+
+![Ag28_152451](https://github.com/user-attachments/assets/85c9bb4e-edbe-46d8-9720-9c4626565043)
+
