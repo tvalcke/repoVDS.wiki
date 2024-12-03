@@ -1,3 +1,6 @@
+Valcke Tristan 
+3 décembre 2024 - 2TL1
+
 # Situation 1
 ## identification du problème
 D'abord je ping google.com depuis la direction dans clients. Mais le message "Temporary failure in name resolution" apparait.
