@@ -27,19 +27,39 @@ Grâce à cette simple modification, le ping fonctionne parfaitement et le dig n
 
 # Situation 2
 ## identification du problème
-A nouveau, j'essaye de ping google.com depuis le client et cette fois ci cela fonctionne. J'essaye donc de ping www.woodytoys.lab ( toujours depuis le client) mais le serveur n'a visiblement pas pu résoudre le nom de domaine de woodytoys en IP
+Je ping google.com depuis le client (direction) et celui-ci fonctionne par contre un ping vers woodytoys.lab ne fonctionne pas.
+
+![{71655642-1E91-4CC1-B991-0F10B58E8FD6}](https://github.com/user-attachments/assets/cf695004-3d38-48d5-b7b7-1caf15d0a0e9)
+
+![{A4C45B34-FEFF-4BA0-8DAC-1A132C291B67}](https://github.com/user-attachments/assets/b22e7bf6-97e9-49b5-afc2-ee4fc6b7278b)
+
+Un dig de woodytoys.lab et en direction du SOA ne fonctionnent pas non plus
+
+![{24C55845-8043-47A5-B68C-FD642E98F2C6}](https://github.com/user-attachments/assets/ebb6698d-56c0-496a-a509-6d939e5ac416)
+
+![{C9B2DFE1-5C5D-4765-A023-95A85A8E1824}](https://github.com/user-attachments/assets/f74ea746-c8e7-4e62-9cf5-042e122e65b8)
+
+
 ## Collecte des symptômes
-En ouvrant wireshark, je constate que le résolveur répond au SOA mais n'établit pas de connection avec lui
-Lorsque je fais un dig pour obtenir le serveur de www.woodytoys.lab, le nom de domaine n'est pas trouvé. Par contre, un dig pour le serveur SOA retourne un résultat.
-![20241128_145233](https://github.com/user-attachments/assets/6c71d00a-3aa1-4bbe-b9d2-3519a76a3eca)
+J'ouvre wireshark en faisant un dig de woodytoys.lab. On voit que le résolveur connaît l'adresse du SOA mais celui-ci répond que le port n'est pas accessible.
+
+![{67BE8EA0-1ADF-4F84-8467-621ADB167002}](https://github.com/user-attachments/assets/cb170080-2601-4662-923b-e4612ae75d21)
+
 
 ## description du problème
-Le SOA n'a pas été correctement configuré, ce qui fait qu'il écoute sur une adresse incorrecte.
-![20241128_145935](https://github.com/user-attachments/assets/fab00398-7528-4979-b2dd-b252e01f5e39)
+Le SOA est configuré pour uniquement écouter son adresse loopback (127.0.0.1) via l'instruction listen-on. Cela empèche les requêtes venant d'autres machine d'aboutir
+![{84E4A135-9D46-4AD0-92BA-14634711835A}](https://github.com/user-attachments/assets/2ca411ce-3ef8-4a18-bb7e-ff98f5bd6cf1)
+
+
 
 ## Proposition de solution
-J'ai changé le listen-on 127.0.0.1 en any, avec cette modification ça fonctionne
-![20241128_150200](https://github.com/user-attachments/assets/8b343d7c-d9d7-47aa-8be0-dfe1cbdfb582)
+J'ai ajouté l'adresse 192.168.0.0/24 dans le listen on du fichier de configuration du SOA, ce qui résoud le problème
+
+![{1EB50D76-4386-490A-8F69-7ACF44430FD3}](https://github.com/user-attachments/assets/d6a77754-3e76-4f46-8f8b-2701ebe57a2f)
+
+
+![{76B324F3-58F8-4651-9414-DEFE7709A684}](https://github.com/user-attachments/assets/7d5923a3-685f-4bce-b5f3-93ee65c8c465)
+
 
 
 # Situation 3
