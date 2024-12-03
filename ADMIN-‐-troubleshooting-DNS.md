@@ -1,18 +1,28 @@
-#! Mon ordi étant mort au meilleur moment, je n'ai plus les screenshots, j'ai donc rapidement refais le troubleshooting sur un ordi de l'échec et fait des photos avec mon téléphone. Malheureusement il manque quelques photos par manque de temps mais le principal y est.
-
 # Situation 1
 ## identification du problème
-Quand j'essaie de ping google.com depuis le client, une erreur s'affiche : "ping: google.com: Temporary failure in name resolution". L'erreur semble alors venir d'un problème de résolution de domaine
-![20241128_142440](https://github.com/user-attachments/assets/4359f71f-aa3f-4884-9152-293641a5c490)
+D'abord je ping google.com depuis la direction dans clients. Mais le message "Temporary failure in name resolution" apparait.
+![{3522EED2-8EB4-4FF0-A01A-6A6015E84242}](https://github.com/user-attachments/assets/1593db74-2818-4517-9b38-8da13a3359d8)
+
 ## Collecte des symptômes
-Lorsqu'on fait un dig de google de nouveau à partir du client, un warning apparait indiquant que la recursion n'est pas disponible
+Je fais, à nouveau à partir du client, un dig sur google.com. le statut est refusé et le warning indique un problème lié à la récursion
+![{6FFD297F-FB87-4699-8C73-7365544A9D2A}](https://github.com/user-attachments/assets/f6d0afbe-4468-47b9-9249-fbd5d5ea0fdc)
+
 ## description du problème
-On peut voir en allant dans le fichier named.conf que celui-ci est mal configuré, en effet, un mauvais réseau à été entré dans la partie allow-recursion.
-![20241128_143616](https://github.com/user-attachments/assets/e9394029-f018-41a3-a463-56ca13a71e3b)
+Je vais alors dans le fichier de configuration du résolveur et remarque que le réseau indiqué pour la récursion n'est pas le bon. Le réseau indiqué est le 192.168.1.0/24 alors qu'ici on à besoin du réseau 192.168.0.0/24, le résolveur ne gérait donc pas les demandes du réseau.
+
+![{59C59255-F8F8-4953-8441-2963ABAAD89C}](https://github.com/user-attachments/assets/8dd4bd25-62fc-4674-b03c-90883e62ac54)
 
 ## Proposition de solution
-Pour réparer ça il suffit de changer le mauvais réseau dans la partie allow-recursion du fichier named.conf. J'ai mis 192.168.0.0 à la place de 192.168.1.0 .
-![20241128_143940](https://github.com/user-attachments/assets/a967672c-fc2f-40d0-959e-dc55e69afebe)
+Pour régler le problème je change le 192.168.0.1 existant par 192.168.0.0
+
+![{0BB19C9D-1E03-4892-8814-4A5336F82C14}](https://github.com/user-attachments/assets/29fb4bf1-fcf3-4fb6-85e9-e8c48ea16007)
+
+Grâce à cette simple modification, le ping fonctionne parfaitement et le dig ne présente plus d'erreurs
+
+![{93D26FE5-F588-448B-86E9-66E56D706FFE}](https://github.com/user-attachments/assets/cf8c615e-b49d-4edb-b38c-8b93242f8049)
+![{E608496A-C639-421B-B0C0-5740F588633B}](https://github.com/user-attachments/assets/f01621bb-b15d-41ec-af99-1cd8faebd1de)
+
+
 
 # Situation 2
 ## identification du problème
