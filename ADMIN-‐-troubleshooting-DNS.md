@@ -62,27 +62,41 @@ J'ai ajouté l'adresse 192.168.0.0/24 dans le listen on du fichier de configurat
 
 
 
+
+
 # Situation 3
 ## identification du problème
 La commande ping www.google.com fonctionne mais pas ping www.woodytoys.lab, le message d'erreur est - Service not known.
-![Aa_150749](https://github.com/user-attachments/assets/e82c89d2-bcf3-420f-88b7-c9c3e728901a)
-![Ab8_150901](https://github.com/user-attachments/assets/75babbbc-e80f-4f44-86cd-4c59a7594345)
+
+![{795A6C44-EF8D-4631-ABD7-FB78A9BAF062}](https://github.com/user-attachments/assets/7abcdc8e-fa25-42cd-832c-d18b4bd5f380)
+
+
+![{41914F9F-E504-46D8-9B3A-DFB105122143}](https://github.com/user-attachments/assets/c4044097-0419-46a6-9e89-b3eebbdad07f)
 
 ## Collecte des symptômes
 Wireshark ne communique pas avec le SOA
-![Ad41128_151126](https://github.com/user-attachments/assets/b60fbdc8-16e2-42e3-baa6-c140915813e9)
 
-Le nom du domaine n'est pas trouvé lors de l'exécution d'un dig sur le résolvez mais sur le SOA le dig ne fait pas d'erreur
-![Ac8_151006](https://github.com/user-attachments/assets/4fbfde64-c47f-45b9-a9ea-43b09b35d2fe)
+![{AC8D61D2-FB54-49DA-A3AF-63D4FB75906B}](https://github.com/user-attachments/assets/3318aa57-8e09-4f63-8633-7a54e9273fa7)
+
+
+Le nom du domaine n'est pas trouvé lors de l'exécution d'un dig sur le résolver mais sur le SOA le dig ne fait pas d'erreur
+
+![{B055553B-E7F1-4A7D-8A81-2804E4DAF2E7}](https://github.com/user-attachments/assets/f7f75475-0fc4-4a24-837b-c6b67c74e127)
+
+
+![{9B1DAF61-9C7B-43EA-967D-23B71A029662}](https://github.com/user-attachments/assets/497ee0d4-582e-4b1f-9c08-a4a8bf7fb6e5)
+
 
 ## description du problème
-Le résolver ne transfert pas au SOA les requêtes.
-![Ae41128_151243](https://github.com/user-attachments/assets/649927d9-a1ed-426d-829a-30fdb374a1cf)
+Le résolver ne transfert pas au SOA les requêtes; les zones du SOA ne sont pas notées dans le résolveur
+
+![{8146D29B-3D3A-427D-A218-5BC5CB15A5F4}](https://github.com/user-attachments/assets/32a6b9fe-1d43-4888-96c4-d8d7cc8c37cb)
+
 
 ## Proposition de solution
-Il faut ajouter la zone woodytoys.lab dans le fichier 
+J'ajoute la zone woodytoys.lab dans le fichier 
 
-![Af0241128_151919](https://github.com/user-attachments/assets/fc72d809-9fb4-4734-bc62-51cb7223b896)
+
 
 grâce à ça, le ping fonctionne 
 
