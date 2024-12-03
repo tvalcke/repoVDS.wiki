@@ -97,8 +97,10 @@ Le résolver ne transfert pas au SOA les requêtes; les zones du SOA ne sont pas
 J'ajoute la zone woodytoys.lab dans le fichier 
 
 
+![{D8ACC2E5-EBF2-44F7-9FF6-2586D3A23101}](https://github.com/user-attachments/assets/a99f547e-761b-4c34-9b88-5adaf9bc60fa)
 
 grâce à ça, le ping fonctionne 
 
-![Ag28_152451](https://github.com/user-attachments/assets/85c9bb4e-edbe-46d8-9720-9c4626565043)
+![{3709E783-3420-40FF-AFD4-405EC20F8D70}](https://github.com/user-attachments/assets/f0376640-b95b-4546-b980-3b67b3300fdd)
+
 
