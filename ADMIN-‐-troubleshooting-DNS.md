@@ -27,6 +27,7 @@ Grâce à cette simple modification, le ping fonctionne parfaitement et le dig n
 ![{93D26FE5-F588-448B-86E9-66E56D706FFE}](https://github.com/user-attachments/assets/cf8c615e-b49d-4edb-b38c-8b93242f8049)
 ![{E608496A-C639-421B-B0C0-5740F588633B}](https://github.com/user-attachments/assets/f01621bb-b15d-41ec-af99-1cd8faebd1de)
 
+J'ai utilisé le ping et le dig pour ce 1er exercice
 
 
 # Situation 2
@@ -65,7 +66,7 @@ J'ai ajouté l'adresse 192.168.0.0/24 dans le listen on du fichier de configurat
 ![{76B324F3-58F8-4651-9414-DEFE7709A684}](https://github.com/user-attachments/assets/7d5923a3-685f-4bce-b5f3-93ee65c8c465)
 
 
-
+J'ai utilisé le ping, le dig et wireshark pour ce 2eme exercice
 
 
 # Situation 3
@@ -107,4 +108,5 @@ grâce à ça, le ping fonctionne
 
 ![{3709E783-3420-40FF-AFD4-405EC20F8D70}](https://github.com/user-attachments/assets/f0376640-b95b-4546-b980-3b67b3300fdd)
 
+J'ai utilisé le ping , le dig et wireshark pour ce 3eme exercice
 
