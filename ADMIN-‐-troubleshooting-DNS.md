@@ -5,6 +5,7 @@ D'abord je ping google.com depuis la direction dans clients. Mais le message "Te
 
 ## Collecte des symptômes
 Je fais, à nouveau à partir du client, un dig sur google.com. le statut est refusé et le warning indique un problème lié à la récursion
+
 ![{6FFD297F-FB87-4699-8C73-7365544A9D2A}](https://github.com/user-attachments/assets/f6d0afbe-4468-47b9-9249-fbd5d5ea0fdc)
 
 ## description du problème
