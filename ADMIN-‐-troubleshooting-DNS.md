@@ -46,7 +46,7 @@ Un dig de woodytoys.lab et en direction du SOA ne fonctionnent pas non plus
 
 
 ## Collecte des symptômes
-J'ouvre wireshark en faisant un dig de woodytoys.lab. On voit que le résolveur connaît l'adresse du SOA mais celui-ci répond que le port n'est pas accessible.
+J'ouvre wireshark en faisant un dig de woodytoys.lab. On voit que le résolveur connaît l'adresse du SOA mais celui-ci répond que le port n'est pas accessible - "port unreachable"
 
 ![{67BE8EA0-1ADF-4F84-8467-621ADB167002}](https://github.com/user-attachments/assets/cb170080-2601-4662-923b-e4612ae75d21)
 
@@ -79,7 +79,7 @@ La commande ping www.google.com fonctionne mais pas ping www.woodytoys.lab, le m
 ![{41914F9F-E504-46D8-9B3A-DFB105122143}](https://github.com/user-attachments/assets/c4044097-0419-46a6-9e89-b3eebbdad07f)
 
 ## Collecte des symptômes
-Wireshark ne communique pas avec le SOA
+Quand j'ouvre Wireshark et que je fais un dig vers woodytoys.lab, je vois que wireshark ne montre aucune communication avec le serveur (SOA). Je sais que ca échoue grâce à la partie info sur wireshark,dans les informations de la réponse, il est noté "no such name A 'woodytoys.lab'". Ca me confirme que le nom de domaine n'a pas été trouvé
 
 ![{AC8D61D2-FB54-49DA-A3AF-63D4FB75906B}](https://github.com/user-attachments/assets/3318aa57-8e09-4f63-8633-7a54e9273fa7)
 
