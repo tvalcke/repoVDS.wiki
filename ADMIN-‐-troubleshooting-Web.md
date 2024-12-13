@@ -14,7 +14,7 @@ Nous lancons une capture Wireshark pour essayer de comprendre ce qu'il ne se pas
 
 ![Capture d'écran 2024-12-13 115834](https://github.com/user-attachments/assets/6e7d899b-3983-47d1-b2d6-9561c41aed3d)
 
-Nous regardons alors ce que la commande netstat -nltpu renvoie sur dans la configuration du serveur web. Nous remarquons alors que le serveur apache écoute sur deux ports différents, le 8000 et le 80
+Nous regardons alors ce que la commande netstat -nltpu renvoie sur dans la configuration du serveur web. Nous remarquons que le serveur apache écoute sur deux ports différents, le 8000 et le 80.
 
 ![Capture d'écran 2024-12-13 115945](https://github.com/user-attachments/assets/9f12d061-63c2-4812-a575-938c25f3f315)
 
@@ -28,7 +28,7 @@ Quand on teste la connexion sur le port 8000, le site blog est affiché. Ce qui 
 
 ![Capture d'écran 2024-12-13 120653](https://github.com/user-attachments/assets/8b56fcb7-2d93-4aa2-bf18-615e7488600e)
 
-Le sous domaine blog n'est donc pas accessible via le bon port
+Le sous domaine blog n'est donc pas accessible via le bon port.
 
 ## Proposition de solution
 Dans le fichier de configuration du blog dans le serveur web, il faut modifier le port d'écoute; le changer de 8000 à 80.
