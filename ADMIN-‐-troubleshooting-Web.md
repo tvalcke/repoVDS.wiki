@@ -10,7 +10,7 @@ Nous essayons dans un premier temps ( depuis le client) de links http://www.dood
 
 
 ## Collecte des symptômes
-Nous lancons une capture Wireshark pour essayer de comprendre ce qu'il ne se passe pas comme prévu mais tout est normal dans cette trace, le DNS renvoie vers le bon serveur, l'erreur doit donc être dans celui-ci.
+Nous lancons une capture Wireshark pour essayer de comprendre ce qu'il ne se passe pas comme prévu mais tout est normal dans cette trace, le DNS renvoie vers le bon serveur, l'erreur doit donc être dans celui-ci ( le serveur).
 
 ![Capture d'écran 2024-12-13 115834](https://github.com/user-attachments/assets/6e7d899b-3983-47d1-b2d6-9561c41aed3d)
 
