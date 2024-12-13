@@ -45,13 +45,42 @@ Maintenant ça fonctionne :
 
 Pour cet exercice, nous avons utilisé les outils suivants : links, wireshark, netstat -nltpu, apache2ctl -S
 
+
+
+
 # Situation 2
 ## identification du problème
 
+Lorsqu'on effectue un links de http://www.woodytoys.lab, nous sommes confrontés à une erreur 404. Pour pouvoir accéder au site, il faut taper un links de http://www.woodytoys.lab/index.html
+
+![Capture d'écran 2024-12-13 123211](https://github.com/user-attachments/assets/e0f9b362-81eb-4252-b189-f957d5e064ed)
+
 ## Collecte des symptômes
 
+Le site http://blog.woodytoys.lab/ est accessible, mais la page d'index ne s'affiche pas correctement lorsqu'on accède à l'adresse http://www.woodytoys.lab/
+
+Nous faisons une capture wireshark pour voir ce qu'il se passe lors du link sans appeler index mais de nouveau, il n'y a rien d'anormal à signaler. Le problème doit venir de la configuration.
+
+![Capture d'écran 2024-12-13 124620](https://github.com/user-attachments/assets/ca6c005e-91c6-496e-895c-2c511308eb67)
+
 ## description du problème
+La page home.html n'existe pas donc on ne peut pas la trouver lors d'un links
+
+![Capture d'écran 2024-12-13 125943](https://github.com/user-attachments/assets/44f11572-f2eb-4d7c-9694-20c17572781a)
+
+
 
 ## Proposition de solution
+La page home.html n'existe pas mais index.html oui, il suffit donc je changer le DirtectoryIndex pour qu'il renvoie le bon fichier
 
-Pour cet exercice, nous avons utilisé les outils suivants :
+![Capture d'écran 2024-12-13 125307](https://github.com/user-attachments/assets/6067db10-7e54-418c-a706-7bdc43fddf6b)
+
+![Capture d'écran 2024-12-13 125340](https://github.com/user-attachments/assets/1519f9e2-5e32-4012-970d-9628bb85216d)
+
+
+Maintenant tout refonctionne : 
+
+![Capture d'écran 2024-12-13 115035](https://github.com/user-attachments/assets/653a235a-3853-4f1c-ba20-d3eec1ef7470)
+
+
+Pour cet exercice, nous avons utilisé les outils suivants : links, wireshark
