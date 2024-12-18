@@ -27,7 +27,35 @@ Ces en-têtes permettent aux deux parties de savoir comment traiter les données
 Le corps est la partie qui contient les données réelles envoyées. Dans une requête, il peut y avoir des informations comme des paramètres de formulaire, tandis que dans la réponse, c’est le contenu réel que le serveur envoie au client. Par exemple, dans la réponse du serveur, le corps contiendra du code HTML qui sera affiché dans le navigateur du client.
 En résumé, le corps des échanges HTTP contient les données principales que les deux parties veulent partager.
 
-# HTTP 2
+# HTTP 2 vs HTTP 1.1
+
+![http2](https://github.com/user-attachments/assets/2e0481af-90ae-45a0-b4b6-8a381c6ca305)
+
+La trace ci-dessus montre un extrait de trafic réseau utilisant HTTP2, qui est la version améliorée du protocole HTTP classique
+
+## Ce que change HTTP2
+
+En utilisant HTTP2 au lieu de HTTP 1.1, on remarque plusieurs améliorations :
+
+Les requêtes et réponses sont envoyées via des trames spécifiques à HTTP2 comme ```HEADERS``` et ```DATA```.
+Contrairement à HTTP 1.1, HTTP2 envoie les données sous forme binaire, ce qui est plus efficace (par exemple, une image PNG est envoyée de manière optimisée).
+
+## Les améliorations apportées par HTTP2
+
+HTTP2 ne se contente pas de petites améliorations, c'est une refonte complète du protocole. Voici quelques nouvelles fonctionnalités qu'il introduit :
+
+Avec HTTP2, plusieurs changements importants rendent la communication beaucoup plus rapide et efficace. Tout d’abord, HTTP2 utilise des trames spécifiques comme HEADERS et DATA, qui organisent mieux l'échange de données. Contrairement à HTTP 1.1, les informations sont envoyées sous forme binaire, ce qui permet de transmettre les données plus rapidement, comme par exemple une image PNG qui est optimisée pour le transfert.
+
+## En pratique
+HTTP2 apporte aussi des améliorations qui se ressentent immédiatement lors des échanges. Par exemple, grâce au multiplexage, plusieurs requêtes peuvent être envoyées en même temps, évitant ainsi les délais d'attente. Les en-têtes compressés réduisent la taille des données envoyées, ce qui accélère la transmission. En plus, la priorisation permet de traiter certaines requêtes en priorité, ce qui rend les échanges plus réactifs.
+
+Tous ces changements rendent HTTP2 beaucoup plus rapide et efficace, en rendant les échanges de données plus fluides et plus rapides par rapport à HTTP 1.1.
+
+## En résumé
+
+Cette capture de trafic montre bien la différence entre HTTP 1.1 et HTTP2. Tandis qu'HTTP2 améliore la manière dont les données sont envoyées, ces changements se traduisent concrètement par une communication réseau plus rapide et plus fluide. C’est un grand pas en avant pour rendre le web encore plus réactif.
+
+
 
 
 
