@@ -1,7 +1,3 @@
-## Explication fonctionnement Web
-
-[mail.pdf](https://github.com/user-attachments/files/18187264/mail.pdf)
-
 # HTTP 1.1
 
 ![http11](https://github.com/user-attachments/assets/2dddf180-ae05-48b7-b0ca-1c19875f9de9)
