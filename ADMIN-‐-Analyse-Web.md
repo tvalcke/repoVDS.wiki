@@ -55,4 +55,4 @@ Cette capture de trafic montre bien la différence entre HTTP 1.1 et HTTP2. Tand
 
 
 
-Les traces présentées sont celles récoltées par Pierre-Alexandre, avec son accord préalable
+Les traces présentées sont celles récoltées par Bommer5
