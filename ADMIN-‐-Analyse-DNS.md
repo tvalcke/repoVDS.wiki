@@ -162,3 +162,6 @@ Le domaine `example.com` inclut :
 **Exemple :**
 - La zone `example.com` pourrait inclure `www.example.com` et `mail.example.com`.
 - Une autre zone séparée pourrait être déléguée pour `sub.example.com`.
+
+
+![20241219_154318](https://github.com/user-attachments/assets/503dba0e-4e15-48e4-b546-48421cdc818b)
