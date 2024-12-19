@@ -54,4 +54,5 @@ Cette capture de trafic montre bien la différence entre HTTP 1.1 et HTTP2. Tand
 
 
 
-> <small> Les traces présentées sont celles de Nathan Brico - avec son accord </small>
+> <small> Les traces présentées sont celles de Nathan Brico - avec son accord  -- </small>
+> <small>fait avec l'aide de chatGPT </small>
