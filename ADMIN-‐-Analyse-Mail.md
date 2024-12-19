@@ -89,4 +89,4 @@ Cette capture illustre les étapes nécessaires pour consulter des e-mails via I
 
 
 
-<span style="font-size: 2px;">Les traces récoltées sont celles de Pierre-Alexandre, avec son accord </span>
+> <span style="font-size: 2px;">Les traces récoltées sont celles de Pierre-Alexandre, avec son accord </span>
