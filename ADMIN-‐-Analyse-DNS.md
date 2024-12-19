@@ -138,3 +138,27 @@ Cette capture illustre une résolution DNS récursive typique où :
 - Les enregistrements `A` et `AAAA` permettent d’obtenir les adresses IP du domaine `google.com`.
 - Les protocoles DNS sur UDP et ARP assurent la communication réseau.
 
+
+# Différence entre Zone et Domaine dans le DNS
+
+## **Domaine**
+- Un domaine représente un espace logique dans la hiérarchie DNS.
+- Il regroupe tous les noms associés à un domaine principal (par exemple, `example.com` inclut `www.example.com`, `mail.example.com`, etc.).
+- Le domaine est un concept global qui inclut l'ensemble des sous-domaines et des enregistrements liés.
+
+**Exemple :**
+Le domaine `example.com` inclut :
+- `www.example.com`
+- `mail.example.com`
+- `sub.example.com`
+
+---
+
+## **Zone**
+- Une zone est une portion déléguée de l’espace de nom d’un domaine.
+- Elle est gérée par un ou plusieurs serveurs DNS spécifiques qui sont autoritaires pour cette zone.
+- Une zone peut inclure tout un domaine ou seulement une partie. Des sous-domaines spécifiques peuvent être délégués à d'autres zones.
+
+**Exemple :**
+- La zone `example.com` pourrait inclure `www.example.com` et `mail.example.com`.
+- Une autre zone séparée pourrait être déléguée pour `sub.example.com`.
