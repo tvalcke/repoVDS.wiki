@@ -1,8 +1,8 @@
-## version 1 - remise au propre des recherches et du .txt
+## version 2 - amélioration de ma compréhension et donc étoffer et réérire 
 
 # DNS, DoH et DoT : Sécurisation de la résolution DNS en administration réseau
 
-Le DNS (Domain Name System) est un service fondamental du réseau, chargé de la résolution des noms de domaine en adresses IP. Cependant, le protocole DNS historique (RFC 1034, RFC 1035) transmet les requêtes en clair sur le réseau, ce qui pose des problèmes de confidentialité, de sécurité et de filtrage. Pour répondre à ces enjeux, deux protocoles de chiffrement ont émergé : ```DNS over TLS``` (DoT) et ```DNS over HTTPS``` (DoH). Ce document présente leur fonctionnement, leurs différences et leurs implications pour l’administration réseau.
+Le DNS (Domain Name System) , est un service essentiel qui permet aux ordinateurs et smartphones de traduire des noms de domaine comme www.ephec.be en adresses IP compréhensibles par les machines. C’est un peu le "bottin téléphonique" d’Internet. Pourtant, dans sa version d’origine (définie par les RFC 1034 et 1035), le DNS envoie toutes ses requêtes en clair sur le réseau, sans aucune forme de chiffrement. Cela signifie que n’importe qui, entre votre appareil et le serveur DNS, peut voir les sites que l'on cherche à atteindre, voire intercepter ou manipuler ces requêtes.
 
 ---
 
@@ -26,15 +26,22 @@ Le DNS (Domain Name System) est un service fondamental du réseau, chargé de la
 
 ## 3. DoT (DNS over TLS)
 
-- **Principe** : Chiffre les requêtes DNS entre le client et le résolveur à l’aide du protocole TLS (RFC 7858, RFC 8310).
+- **Principe** : 
+
+DNS over TLS (DoT) chiffre les requêtes DNS entre le client et le résolveur en utilisant le protocole TLS, la même technologie que celle qui sécurise le trafic HTTPS. DoT opère au niveau de la couche transport (couche 4 du modèle OSI), ce qui signifie que toutes les requêtes DNS du système d’exploitation (et donc de toutes les applications) peuvent être protégées par ce protocole, tant que le résolveur le supporte
+
 - **Port utilisé** : 853/TCP exclusivement.
-- **Avantages** :
-  - Chiffrement de bout en bout entre le client et le résolveur.
-  - Facile à filtrer ou surveiller (port dédié).
+
+- **Avantages** : 
+  - Chiffrement de bout en bout - Les requêtes et réponses DNS sont protégées contre l’interception, la modification et le spoofing par des attaquants ou des intermédiaires réseau
+  - Protection globale : Comme DoT s’intègre au niveau du système, il chiffre les requêtes DNS de toutes les applications, pas seulement celles des navigateurs web
+
 - **Inconvénients** :
-  - Facile à bloquer sur un réseau restrictif (il suffit de filtrer le port 853).
-  - Moins discret que DoH (le trafic DNS reste identifiable comme tel).
-- **Cas d’usage** : Idéal pour les équipements réseau (routeurs, firewalls), ou pour chiffrer tout le trafic DNS d’un réseau local.
+  - Facile à bloquer : Un administrateur ou un censeur peut interdire tout le trafic DoT en bloquant le port 853, ce qui rend le protocole inefficace dans les environnements restrictifs ou soumis à la censure
+  - Moins discret : Le trafic DoT est facilement identifiable comme du DNS, ce qui peut poser problème pour contourner la surveillance ou la censure
+  - Compatibilité : Tous les résolveurs et équipements réseau ne supportent pas encore DoT nativement, ce qui peut nécessiter des mises à jour ou des solutions tierces
+
+- **Cas d’usage** : idéal pour chiffrer tout le trafic DNS d’un réseau local (routeurs, firewalls, appliances de sécurité).
 
 ---
 
