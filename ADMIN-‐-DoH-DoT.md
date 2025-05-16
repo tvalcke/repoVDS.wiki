@@ -1,3 +1,5 @@
+## version 1 - remise au propre des recherches et du .txt
+
 # DNS, DoH et DoT : Sécurisation de la résolution DNS en administration réseau
 
 Le DNS (Domain Name System) est un service fondamental du réseau, chargé de la résolution des noms de domaine en adresses IP. Cependant, le protocole DNS historique (RFC 1034, RFC 1035) transmet les requêtes en clair sur le réseau, ce qui pose des problèmes de confidentialité, de sécurité et de filtrage. Pour répondre à ces enjeux, deux protocoles de chiffrement ont émergé : ```DNS over TLS``` (DoT) et ```DNS over HTTPS``` (DoH). Ce document présente leur fonctionnement, leurs différences et leurs implications pour l’administration réseau.
