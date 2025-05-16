@@ -2,7 +2,7 @@
 
 # DNS, DoH et DoT : Sécurisation de la résolution DNS en administration réseau
 
-Le DNS (Domain Name System) , est un service essentiel qui permet aux ordinateurs et smartphones de traduire des noms de domaine comme www.ephec.be en adresses IP compréhensibles par les machines. C’est un peu le "bottin téléphonique" d’Internet. Pourtant, dans sa version d’origine (définie par les RFC 1034 et 1035), le DNS envoie toutes ses requêtes en clair sur le réseau, sans aucune forme de chiffrement. Cela signifie que n’importe qui, entre votre appareil et le serveur DNS, peut voir les sites que l'on cherche à atteindre, voire intercepter ou manipuler ces requêtes.
+Le DNS (Domain Name System) , est un service qui permet aux ordinateurs et smartphones de traduire des noms de domaine comme www.ephec.be en adresses IP compréhensibles par les machines. C’est un peu le "bottin téléphonique" d’Internet. Pourtant, dans sa version d’origine (définie par les RFC 1034 et 1035), le DNS envoie toutes ses requêtes en clair sur le réseau, sans aucune forme de chiffrement. Cela signifie que n’importe qui, entre votre appareil et le serveur DNS, peut voir les sites que l'on cherche à atteindre, voire intercepter ou manipuler ces requêtes.
 
 ---
 
@@ -211,4 +211,6 @@ La généralisation du chiffrement DNS avec DoT et DoH améliore significativeme
 - [simpledns.plus](https://simpledns.plus/kb/200-how-to-enable-dns-over-https-doh-in-windows-server-2022)
 
 ---
+
+> Ce travail, bien que réalisé par mes soins, a été étoffé et partiellement reformulé par Cursor et MistralAI pour plus de justesse
 
