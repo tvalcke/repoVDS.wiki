@@ -84,28 +84,83 @@ chiffrées via DoH
 
 ## 6. Implémentation et configuration
 
-### Sur Windows 10/11 et Windows Server 2022
+Configurer DNS over HTTPS (DoH) sur Windows Server 2022 et Windows 11 permet de chiffrer les requêtes DNS du client, protégeant ainsi la confidentialité des utilisateurs contre l’interception ou la manipulation des requêtes DNS par des tiers non autorisés. Voici comment procéder étape par étape, en expliquant chaque action et son utilité.
 
-- **DoH supporté nativement** à partir de Windows Server 2022 et Windows 10 build 19628+.
-- **Activation via le registre** :  
-  - Clé : `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters`
-  - Valeur DWORD : `EnableAutoDoh` à 2.
-- **Activation via stratégies de groupe** :
-  - Chemin : `Configuration ordinateur > Stratégies > Modèles d’administration > Réseau > Client DNS`
-  - Stratégie : **Configurer la résolution de noms DNS sur HTTPS (DoH)**.
-- **PowerShell** :
-  - Ajouter un serveur DoH :  
-    ```bash
-    Add-DnsClientDohServerAddress -ServerAddress '<adresse-IP>' -DohTemplate '<template-URL-DoH>'
-    ```
-  - Vérifier la liste des serveurs DoH :
-    ```bash
-    Get-DnsClientDohServerAddress
-    ```
-- **Serveurs publics compatibles** :
-  - Cloudflare : 1.1.1.1, 1.0.0.1
-  - Google DNS : 8.8.8.8, 8.8.4.4
-  - Quad9 : 9.9.9.9, 149.112.112.112
+### Activer DNS over HTTPS (DoH) sur Windows 10, Windows 11 et Windows Server 2022
+
+#### 1. Prérequis
+
+- Windows 10 (build 19628 ou supérieure), Windows 11, ou Windows Server 2022.
+- Droits administrateur sur la machine.
+- Connexion Internet active.
+- Utilisation de serveurs DNS compatibles DoH (Cloudflare, Google, Quad9, etc.).
+
+
+#### 2. Activation via le Registre
+
+1. **Ouvrir l’éditeur du registre**
+   - Appuyer sur ```Windows + R```, taper ```regedit```
+2. **Naviguer jusqu’à la clé suivante**  
+   ```HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters```
+3. **Créer la valeur DWORD**
+   - Clic droit dans le panneau de droite → `Nouveau` → `Valeur DWORD (32 bits)`
+   - Nommez la valeur : ```EnableAutoDoh```
+   - Double-cliquer dessus et mettez la valeur à `2`.
+4. **Redémarrer l’ordinateur** pour appliquer la modification.
+
+**Pour aller plus vite**  
+Pour automatiser cette opération, ouvrir PowerShell en administrateur et exécuter :
+```bash
+New-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters' -Name 'EnableAutoDoh' -Value 2 -PropertyType DWord -Force
+```
+#### 3. Configuration des serveurs DNS compatibles DoH
+
+- Ouvrir les paramètres de lacarte réseau :
+  - Aller dans `Paramètres > Réseau et Internet > Modifier les options d’adaptateur`
+  - Clic droit sur l’adaptateur → `Propriétés`
+  - Sélectionner `Protocole Internet version 4 (TCP/IPv4)` → `Propriétés`
+  - Saisir les adresses de serveurs DNS compatibles DoH, par exemple :
+    - Cloudflare : `1.1.1.1` et `1.0.0.1`
+    - Google : `8.8.8.8` et `8.8.4.4`
+    - Quad9 : `9.9.9.9` et `149.112.112.112`
+
+
+#### 4. Activation via les stratégies de groupe (GPO)
+
+- Ouvrir l’éditeur de stratégies de groupe (`gpedit.msc`)
+- Naviguer vers :  
+  `Configuration ordinateur > Modèles d’administration > Réseau > Client DNS`
+- Double-cliquer sur **Configurer la résolution de noms DNS sur HTTPS (DoH)**
+- Activer la stratégie et configurer les paramètres selon les besoins.
+
+---
+
+#### 5. Configuration et vérification avancées avec PowerShell
+
+- **Lister les serveurs DoH connus par Windows** :
+```bash
+Get-DnsClientDohServerAddress
+```
+- **Ajouter un serveur DoH personnalisé** :
+```bash
+Add-DnsClientDohServerAddress -ServerAddress "8.8.8.8" -DohTemplate "https://dns.google/dns-query" -AllowFallbackToUdp $False -AutoUpgrade $True
+```
+
+- **Assigner ce serveur à une interface réseau** :
+```bash
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses "8.8.8.8"
+```
+
+- **Vérifier la configuration DoH** :
+```bash
+netsh dns show encryption
+```
+
+---
+
+#### 6. Vérification du fonctionnement
+
+Pour vérifier que DoH est actif, on utilise un outil de capture de réseau (par exemple `wireshark`) pour constater que les requêtes DNS ne transitent plus en clair sur le port 53, mais sont chiffrées dans le flux HTTPS.
 
 ---
 
@@ -153,6 +208,7 @@ La généralisation du chiffrement DNS avec DoT et DoH améliore significativeme
 - [NeoConsultin – DNSSEC, DoH et DoT](https://neoconsultin.io/dnssec/)
 - [IONOS – Le DNS over TLS](https://www.ionos.fr/digitalguide/serveur/securite/dns-over-tls/)
 - [Numerama – DoH sur les navigateurs](https://www.numerama.com/tech/607934-firefox-quest-ce-que-le-dns-via-https-doh-active-par-defaut.html)
+- [simpledns.plus](https://simpledns.plus/kb/200-how-to-enable-dns-over-https-doh-in-windows-server-2022)
 
 ---
 
