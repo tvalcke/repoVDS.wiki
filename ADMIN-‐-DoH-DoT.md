@@ -1,5 +1,3 @@
-> les chiffres notés entre [] correspondent aux numéros des sources d’où provient l’information
-
 # DNS, DoH et DoT : Sécurisation de la résolution DNS en administration réseau
 
 Le DNS (Domain Name System) est un service fondamental du réseau, chargé de la résolution des noms de domaine en adresses IP. Cependant, le protocole DNS historique (RFC 1034, RFC 1035) transmet les requêtes en clair sur le réseau, ce qui pose des problèmes de confidentialité, de sécurité et de filtrage. Pour répondre à ces enjeux, deux protocoles de chiffrement ont émergé : ```DNS over TLS``` (DoT) et ```DNS over HTTPS``` (DoH). Ce document présente leur fonctionnement, leurs différences et leurs implications pour l’administration réseau.
@@ -20,14 +18,14 @@ Le DNS (Domain Name System) est un service fondamental du réseau, chargé de la
 ## 2. DNSSEC : Authentification, pas de chiffrement
 
 - **But** : Authentifier les réponses DNS à l’aide de signatures numériques (RFC 4033, RFC 4034, RFC 4035).
-- **Limite** : DNSSEC ne chiffre pas les échanges, il ne protège donc pas la confidentialité des requêtes[4][3].
+- **Limite** : DNSSEC ne chiffre pas les échanges, il ne protège donc pas la confidentialité des requêtes.
 
 ---
 
 ## 3. DoT (DNS over TLS)
 
 - **Principe** : Chiffre les requêtes DNS entre le client et le résolveur à l’aide du protocole TLS (RFC 7858, RFC 8310).
-- **Port utilisé** : 853/TCP exclusivement[3][6].
+- **Port utilisé** : 853/TCP exclusivement.
 - **Avantages** :
   - Chiffrement de bout en bout entre le client et le résolveur.
   - Facile à filtrer ou surveiller (port dédié).
