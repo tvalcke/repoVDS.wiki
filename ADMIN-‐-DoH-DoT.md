@@ -36,4 +36,30 @@ Le DNS (Domain Name System) est un service fondamental du réseau, chargé de la
 
 ---
 
+## 4. DoH (DNS over HTTPS)
+
+- **Principe** : Encapsule les requêtes DNS dans le protocole HTTPS (HTTP/2 ou HTTP/3), en utilisant TLS (RFC 8484).
+- **Port utilisé** : 443/TCP (le même que le trafic web sécurisé).
+- **Avantages** :
+  - Les requêtes DNS sont indiscernables du trafic HTTPS classique, ce qui rend leur blocage ou leur interception très difficile.
+  - Permet de contourner la censure DNS et certains filtrages réseau.
+- **Inconvénients** :
+  - Rend la supervision du trafic DNS plus complexe pour les administrateurs réseau.
+  - Peut compliquer la gestion des politiques de sécurité en entreprise.
+- **Cas d’usage** : Principalement utilisé dans les navigateurs (Firefox, Chrome, Edge), applications mobiles, ou pour les utilisateurs qui souhaitent une confidentialité maximale.
+
+---
+
+## 5. Comparatif technique DoT vs DoH
+
+| Critère                | DoT (DNS over TLS)          | DoH (DNS over HTTPS)             |
+|------------------------|----------------------------|----------------------------------|
+| RFC                    | RFC 7858, RFC 8310         | RFC 8484                         |
+| Port                   | 853/TCP                    | 443/TCP                          |
+| Couche de transport    | TLS                        | HTTPS (HTTP/2/3 sur TLS)         |
+| Facilité de blocage    | Facile (port dédié)        | Difficile (mélangé au HTTPS)     |
+| Visibilité réseau      | Bonne                      | Faible                           |
+| Déploiement            | OS, équipements réseau     | Navigateurs, applis, OS récents  |
+
+---
 
