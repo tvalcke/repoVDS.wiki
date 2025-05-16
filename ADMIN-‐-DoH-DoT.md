@@ -1,4 +1,4 @@
-## version 2 - amélioration de ma compréhension et donc étoffer et réérire 
+## Il faut encore un dernier check mais 10h que je suis dessus je ferai ca demain j'ai trop la tête dedans
 
 # DNS, DoH et DoT : Sécurisation de la résolution DNS en administration réseau
 
