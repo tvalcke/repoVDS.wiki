@@ -106,3 +106,36 @@ Le DNS (Domain Name System) est un service fondamental du réseau, chargé de la
 
 ---
 
+## 8. Bonnes pratiques
+
+- **DNSSEC** : Activer DNSSEC sur les zones pour garantir l’intégrité des données DNS.
+- **Choix du protocole** :  
+  - Utiliser DoT sur les équipements réseau pour chiffrer tout le trafic DNS sortant.
+  - Utiliser DoH pour les postes clients, notamment en mobilité ou pour contourner la censure.
+- **Supervision** : Mettre en place des solutions de monitoring adaptées, et sensibiliser les utilisateurs aux enjeux de confidentialité et de sécurité.
+- **Sélection du résolveur** : Privilégier des résolveurs publics fiables, respectueux de la vie privée, et compatibles DNSSEC.
+
+---
+
+## 9. Conclusion
+
+La généralisation du chiffrement DNS avec DoT et DoH améliore significativement la confidentialité et la sécurité des utilisateurs. Toutefois, elle impose aux administrateurs réseau de repenser les outils de supervision et de filtrage, et de s’adapter à un contexte où le trafic DNS devient moins visible et plus difficile à contrôler. Le choix entre DoT et DoH dépendra du contexte d’utilisation, des politiques de sécurité et des besoins de l’organisation.
+
+---
+
+## Bibliographie
+
+- RFC 1034, RFC 1035 – Domain Names – Concepts and Facilities / Implementation and Specification
+- RFC 4033, RFC 4034, RFC 4035 – DNSSEC
+- RFC 7858 – DNS over TLS
+- RFC 8310 – Usage Profiles for DNS over TLS and DNS over DTLS
+- RFC 8484 – DNS Queries over HTTPS (DoH)
+- [Cloudflare – DNS sur TLS et DoH](https://www.cloudflare.com/fr-fr/learning/dns/dns-over-tls/)
+- [Netwrix – DoH sur Windows 10](https://blog.netwrix.fr/2023/10/12/quest-ce-que-le-protocole-dns-sur-https-doh-et-comment-lactiver-sous-windows-10/)
+- [Microsoft – Support DoH Windows Server 2022](https://learn.microsoft.com/fr-fr/windows-server/networking/dns/doh-client-support)
+- [NeoConsultin – DNSSEC, DoH et DoT](https://neoconsultin.io/dnssec/)
+- [IONOS – Le DNS over TLS](https://www.ionos.fr/digitalguide/serveur/securite/dns-over-tls/)
+- [Numerama – DoH sur les navigateurs](https://www.numerama.com/tech/607934-firefox-quest-ce-que-le-dns-via-https-doh-active-par-defaut.html)
+
+---
+
