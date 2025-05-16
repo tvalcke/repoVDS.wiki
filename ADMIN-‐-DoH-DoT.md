@@ -65,3 +65,44 @@ Le DNS (Domain Name System) est un service fondamental du réseau, chargé de la
 
 ---
 
+## 6. Implémentation et configuration
+
+### Sur Windows 10/11 et Windows Server 2022
+
+- **DoH supporté nativement** à partir de Windows Server 2022 et Windows 10 build 19628+.
+- **Activation via le registre** :  
+  - Clé : `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters`
+  - Valeur DWORD : `EnableAutoDoh` à 2.
+- **Activation via stratégies de groupe** :
+  - Chemin : `Configuration ordinateur > Stratégies > Modèles d’administration > Réseau > Client DNS`
+  - Stratégie : **Configurer la résolution de noms DNS sur HTTPS (DoH)**.
+- **PowerShell** :
+  - Ajouter un serveur DoH :  
+    ```bash
+    Add-DnsClientDohServerAddress -ServerAddress '<adresse-IP>' -DohTemplate '<template-URL-DoH>'
+    ```
+  - Vérifier la liste des serveurs DoH :
+    ```bash
+    Get-DnsClientDohServerAddress
+    ```
+- **Serveurs publics compatibles** :
+  - Cloudflare : 1.1.1.1, 1.0.0.1
+  - Google DNS : 8.8.8.8, 8.8.4.4
+  - Quad9 : 9.9.9.9, 149.112.112.112
+
+---
+
+## 7. Impacts en administration réseau
+
+- **Sécurité** : DoT et DoH protègent contre l’interception et la modification des requêtes DNS (attaque MITM, spoofing).
+- **Confidentialité** : Les requêtes DNS ne sont plus lisibles en clair, ce qui protège la vie privée des utilisateurs.
+- **Surveillance & filtrage** :
+  - DoT : permet encore la supervision du trafic DNS (port dédié).
+  - DoH : rend la détection et le filtrage DNS très difficiles, car le trafic est masqué, mélangé dans le flux HTTPS global.
+- **Problèmes potentiels** :
+  - Perte de visibilité pour les administrateurs (DoH).
+  - Risque de centralisation des requêtes DNS chez quelques grands opérateurs (Cloudflare, Google).
+  - Compatibilité à vérifier avec certains services internes (ex : Active Directory ne supporte pas DoH côté serveur).
+
+---
+
