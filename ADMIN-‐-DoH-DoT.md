@@ -43,19 +43,29 @@ DNS over TLS (DoT) chiffre les requêtes DNS entre le client et le résolveur en
 
 - **Cas d’usage** : idéal pour chiffrer tout le trafic DNS d’un réseau local (routeurs, firewalls, appliances de sécurité).
 
+> DoT protège tout le trafic DNS au niveau système, facilite la gestion réseau, mais reste détectable et bloquable.
+
 ---
 
 ## 4. DoH (DNS over HTTPS)
 
-- **Principe** : Encapsule les requêtes DNS dans le protocole HTTPS (HTTP/2 ou HTTP/3), en utilisant TLS (RFC 8484).
+- **Principe** : 
+Encapsule les requêtes DNS dans le protocole HTTPS, en utilisant HTTP/2 ou HTTP/3 sur TLS. DoH fonctionne donc à la couche application (couche 7 du modèle OSI), ce qui permet d’intégrer la résolution DNS directement dans des applications comme les navigateurs web (Firefox, Chrome, Edge, etc.)
 - **Port utilisé** : 443/TCP (le même que le trafic web sécurisé).
+
 - **Avantages** :
-  - Les requêtes DNS sont indiscernables du trafic HTTPS classique, ce qui rend leur blocage ou leur interception très difficile.
-  - Permet de contourner la censure DNS et certains filtrages réseau.
+  - Discrétion et contournement de la censure : En utilisant le port 443, DoH rend le trafic DNS pratiquement impossible à distinguer du trafic web classique, ce qui permet de contourner la plupart des dispositifs de censure ou de filtrage DNS
+  - Confidentialité renforcée : Les FAI, administrateurs réseau ou attaquants ne peuvent pas facilement surveiller, bloquer ou manipuler les requêtes DNS 
+chiffrées via DoH
+  - Adoption rapide : DoH est supporté nativement par de nombreux navigateurs et applications, ce qui facilite son déploiement côté utilisateur
+
 - **Inconvénients** :
-  - Rend la supervision du trafic DNS plus complexe pour les administrateurs réseau.
-  - Peut compliquer la gestion des politiques de sécurité en entreprise.
+  - Surveillance et gestion réseau compliquées : Pour les administrateurs, il devient très difficile de superviser, filtrer ou journaliser le trafic DNS, car il est noyé dans le flux HTTPS global
+  - Surcharge et latence : DoH ajoute une couche supplémentaire (HTTP/2 ou HTTP/3), ce qui augmente la taille des paquets et la latence par rapport à DoT, même si cela reste faible dans la pratique
+
 - **Cas d’usage** : Principalement utilisé dans les navigateurs (Firefox, Chrome, Edge), applications mobiles, ou pour les utilisateurs qui souhaitent une confidentialité maximale.
+
+> DoH privilégie la confidentialité et la discrétion, s’intègre facilement dans les applications, mais complique la supervision réseau et peut introduire un léger surcoût en performance.
 
 ---
 
