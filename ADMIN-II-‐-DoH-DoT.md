@@ -166,7 +166,7 @@ Pour vérifier que DoH est actif, on utilise un outil de capture de réseau (par
 ## 7. Impacts en administration réseau
 
 - **Sécurité** : DoT et DoH protègent contre l’interception et la modification des requêtes DNS (attaque MITM, spoofing).
-- **Confidentialité** : Les requêtes DNS ne sont plus lisibles en clair, ce qui protège la vie privée des utilisateurs.
+- **Confidentialité** : Les requêtes DNS ne sont plus lisibles en clair, ce qui protège la vie privée.
 - **Surveillance & filtrage** :
   - DoT : permet encore la supervision du trafic DNS (port dédié).
   - DoH : rend la détection et le filtrage DNS très difficiles, car le trafic est masqué, mélangé dans le flux HTTPS global.
