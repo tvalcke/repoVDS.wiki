@@ -211,5 +211,6 @@ La généralisation du chiffrement DNS avec DoT et DoH améliore significativeme
 
 ---
 
-> Ce travail, bien que réalisé par mes soins, a été étoffé et partiellement reformulé par Cursor et MistralAI pour plus de justesse
+> Ce travail, bien que réalisé par mes soins, a été étoffé et partiellement reformulé par Cursor et MistralAI pour plus de justesse. EX de prompts : 
+> J'écris une doc sur le DNS sécurisée (DoT et DoH). Voici le texte brut que j'ai écrit, dis moi s’il contient des erreurs ou des imprécisions techniques / Reformule mon texte pour plus de clareté et de qualité
 
