@@ -1,8 +1,6 @@
-## Il faut encore un dernier check mais 10h que je suis dessus je ferai ca demain j'ai trop la tête dedans
-
 # DNS, DoH et DoT : Sécurisation de la résolution DNS en administration réseau
 
-Le DNS (Domain Name System) , est un service qui permet aux ordinateurs et smartphones de traduire des noms de domaine comme www.ephec.be en adresses IP compréhensibles par les machines. C’est un peu le "bottin téléphonique" d’Internet. Pourtant, dans sa version d’origine (définie par les RFC 1034 et 1035), le DNS envoie toutes ses requêtes en clair sur le réseau, sans aucune forme de chiffrement. Cela signifie que n’importe qui, entre votre appareil et le serveur DNS, peut voir les sites que l'on cherche à atteindre, voire intercepter ou manipuler ces requêtes.
+Le DNS (Domain Name System) , est un service qui permet aux ordinateurs et téléphones de traduire des noms de domaine comme www.ephec.be en adresses IP compréhensibles par les machines. C’est un peu le "bottin téléphonique" d’Internet. Pourtant, dans sa version d’origine (définie par les RFC 1034 et 1035), le DNS envoie toutes ses requêtes en clair sur le réseau, sans aucune forme de chiffrement. Cela signifie que n’importe qui, entre votre appareil et le serveur DNS, peut voir les sites que l'on cherche à atteindre, voire intercepter ou manipuler ces requêtes.
 
 ---
 
@@ -84,7 +82,7 @@ chiffrées via DoH
 
 ## 6. Implémentation et configuration
 
-Configurer DNS over HTTPS (DoH) sur Windows Server 2022 et Windows 11 permet de chiffrer les requêtes DNS du client, protégeant ainsi la confidentialité des utilisateurs contre l’interception ou la manipulation des requêtes DNS par des tiers non autorisés. Voici comment procéder étape par étape, en expliquant chaque action et son utilité.
+Configurer DNS over HTTPS (DoH) sur Windows Server 2022 et Windows 11 permet de chiffrer les requêtes DNS, protégeant ainsi la confidentialité des utilisateurs contre l’interception ou la manipulation des requêtes DNS par des tiers non autorisés. Voici comment procéder:
 
 ### Activer DNS over HTTPS (DoH) sur Windows 10, Windows 11 et Windows Server 2022
 
@@ -93,19 +91,19 @@ Configurer DNS over HTTPS (DoH) sur Windows Server 2022 et Windows 11 permet de 
 - Windows 10 (build 19628 ou supérieure), Windows 11, ou Windows Server 2022.
 - Droits administrateur sur la machine.
 - Connexion Internet active.
-- Utilisation de serveurs DNS compatibles DoH (Cloudflare, Google, Quad9, etc.).
+- Utilisation de serveurs DNS compatibles DoH (Google, Cloudflare, Quad9, etc.).
 
 
 #### 2. Activation via le Registre
 
 1. **Ouvrir l’éditeur du registre**
    - Appuyer sur ```Windows + R```, taper ```regedit```
-2. **Naviguer jusqu’à la clé suivante**  
+2. **Naviguer jusqu’à cette clef:**  
    ```HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters```
 3. **Créer la valeur DWORD**
-   - Clic droit dans le panneau de droite → `Nouveau` → `Valeur DWORD (32 bits)`
-   - Nommez la valeur : ```EnableAutoDoh```
-   - Double-cliquer dessus et mettez la valeur à `2`.
+   - Clic droit dans le panneau de droite → `Nouveau` → `Valeur DWORD`
+   - Nommer la valeur : ```EnableAutoDoh```
+   - cliquer dessus et mettre la valeur à `2`.
 4. **Redémarrer l’ordinateur** pour appliquer la modification.
 
 **Pour aller plus vite**  
@@ -113,9 +111,10 @@ Pour automatiser cette opération, ouvrir PowerShell en administrateur et exécu
 ```bash
 New-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters' -Name 'EnableAutoDoh' -Value 2 -PropertyType DWord -Force
 ```
+
 #### 3. Configuration des serveurs DNS compatibles DoH
 
-- Ouvrir les paramètres de lacarte réseau :
+- Ouvrir les paramètres de la carte réseau :
   - Aller dans `Paramètres > Réseau et Internet > Modifier les options d’adaptateur`
   - Clic droit sur l’adaptateur → `Propriétés`
   - Sélectionner `Protocole Internet version 4 (TCP/IPv4)` → `Propriétés`
@@ -130,7 +129,7 @@ New-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\Dnscache\Paramet
 - Ouvrir l’éditeur de stratégies de groupe (`gpedit.msc`)
 - Naviguer vers :  
   `Configuration ordinateur > Modèles d’administration > Réseau > Client DNS`
-- Double-cliquer sur **Configurer la résolution de noms DNS sur HTTPS (DoH)**
+- Cliquer sur **Configurer la résolution de noms DNS sur HTTPS (DoH)**
 - Activer la stratégie et configurer les paramètres selon les besoins.
 
 ---
