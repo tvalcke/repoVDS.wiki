@@ -196,20 +196,21 @@ La généralisation du chiffrement DNS avec DoT et DoH améliore significativeme
 
 ## Bibliographie
 
-- RFC 1034, RFC 1035 – Domain Names – Concepts and Facilities / Implementation and Specification
-- RFC 4033, RFC 4034, RFC 4035 – DNSSEC
-- RFC 7858 – DNS over TLS
-- RFC 8310 – Usage Profiles for DNS over TLS and DNS over DTLS
-- RFC 8484 – DNS Queries over HTTPS (DoH)
-- [Cloudflare – DNS sur TLS et DoH](https://www.cloudflare.com/fr-fr/learning/dns/dns-over-tls/)
-- [Netwrix – DoH sur Windows 10](https://blog.netwrix.fr/2023/10/12/quest-ce-que-le-protocole-dns-sur-https-doh-et-comment-lactiver-sous-windows-10/)
-- [Microsoft – Support DoH Windows Server 2022](https://learn.microsoft.com/fr-fr/windows-server/networking/dns/doh-client-support)
-- [NeoConsultin – DNSSEC, DoH et DoT](https://neoconsultin.io/dnssec/)
-- [IONOS – Le DNS over TLS](https://www.ionos.fr/digitalguide/serveur/securite/dns-over-tls/)
-- [Numerama – DoH sur les navigateurs](https://www.numerama.com/tech/607934-firefox-quest-ce-que-le-dns-via-https-doh-active-par-defaut.html)
-- [simpledns.plus](https://simpledns.plus/kb/200-how-to-enable-dns-over-https-doh-in-windows-server-2022)
+- Arends, R., Austein, R., Larson, M., Massey, D., & Rose, S. (2005). DNS Security Introduction and Requirements. https://doi.org/10.17487/rfc4033
+- Adrian, T. (2024, 22 avril). DNSSEC, DoH et DoT . . . le fonctionnement et les différences. Neo Consult’ In - Business Technologist. https://neoconsultin.io/dnssec/
+- Mockapetris, P. (1987). Domain names - concepts and facilities. https://doi.org/10.17487/rfc1034
+- How to enable DNS over HTTPS (DoH) in Windows Server 2022 | Simple DNS Plus Knowledge Base. (s. d.). https://simpledns.plus/kb/200-how-to-enable-dns-over-https-doh-in-windows-server-2022
+- Ionos, L. É. (2020, 7 février). Le DNS over TLS : le meilleur protocole de sécurité. IONOS Digital Guide. https://www.ionos.fr/digitalguide/serveur/securite/dns-over-tls/
+- Lausson, J. (2022, 8 octobre). Qu&rsquo ; est-ce que le DNS via HTTPS (DoH) sur les navigateurs ? Numerama. https://www.numerama.com/tech/607934-firefox-quest-ce-que-le-dns-via-https-doh-active-par-defaut.html
+- Qu’est-ce que le protocole DNS sur HTTPS (DoH) et comment l’activer sous Windows 10. (2023, 12 octobre). Blog de Netwrix. https://blog.netwrix.fr/2023/10/12/quest-ce-que-le-protocole-dns-sur-https-doh-et-comment-lactiver-sous-windows-10/
+- RFC 7858 : Specification for DNS over Transport Layer Security (TLS). (s. d.). IETF Datatracker. https://datatracker.ietf.org/doc/html/rfc7858
+- RFC 8484 : DNS Queries over HTTPS (DoH). (s. d.). IETF Datatracker. https://datatracker.ietf.org/doc/html/rfc8484
+- Orin-Thomas. (s. d.). Secure DNS Client over HTTPS (DoH) sur Windows Server 2022. Microsoft Learn. https://learn.microsoft.com/fr-fr/windows-server/networking/dns/doh-client-support
+- Dickinson, S., Gillmor, D., & Reddy, T. (2018). Usage Profiles for DNS over TLS and DNS over DTLS. https://doi.org/10.17487/rfc8310
 
 ---
+
+> Comme mentionné à l'oral, les sources ont été générées à partir du lien de la page par un générateur de sources [Scribbr](https://www.scribbr.fr/references/generateur/apa/)
 
 > Ce travail, bien que réalisé par mes soins, a été étoffé et partiellement reformulé par Cursor et MistralAI pour plus de justesse. EX de prompts : 
 > J'écris une doc sur le DNS sécurisée (DoT et DoH). Voici le texte brut que j'ai écrit, dis moi s’il contient des erreurs ou des imprécisions techniques / Reformule mon texte pour plus de clareté et de qualité
